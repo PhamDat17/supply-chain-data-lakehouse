@@ -30,7 +30,7 @@ The pipeline is built upon a modern **Data Lakehouse paradigm**, which completel
 
 *   **Data Sources (Internal & External):** 
     Integrates static internal enterprise data (140,000+ FMCG supply chain logs via `.csv`) with dynamic external macroeconomic data (daily USD/VND foreign exchange rates fetched via REST API).
-*   ** Extraction & Ingestion Layer (Python & Azure Blob Storage):** 
+*   **Extraction & Ingestion Layer (Python & Azure Blob Storage):** 
     Follows an **ELT (Extract, Load, Transform)** approach. Automated Python scripts handle API requests, manage timeout/HTTP errors, and serialize hierarchical JSON payloads. Data is ingested into an Azure Blob Storage emulator (Microsoft Azurite) with an **idempotent design**, ensuring that repeated pipeline executions safely overwrite/update partitioned paths without duplicating historical records.
 *   **Distributed Compute Layer (Azure Databricks):** 
     Acts as the core processing engine. The Databricks cluster mounts the raw data lake and executes distributed transformations:
@@ -117,7 +117,7 @@ The optimized Gold tables were consumed directly by Power BI Desktop using a hig
 
 ```text
 supply-chain-data-lakehouse/
-├── data/                         # Local data dir (Ignored in Git)
+├── data/
 ├── dashboards/
 │   ├── Supply_Chain_Dashboard.pbix
 │   └── Supply_Chain_Report.pdf   
@@ -129,10 +129,10 @@ supply-chain-data-lakehouse/
 │   └── page3_currency.png        
 ├── src/
 │   ├── 01_ingestion/
-│   │   └── currency_ingestion.py # API request & Azurite blob upload
+│   │   └── currency_ingestion.py
 │   └── 02_transformation/
-│       ├── bronze_to_silver.py   # PySpark data cleansing
-│       └── silver_to_gold.py     # Spark SQL dimensional modeling inside PySpark
+│       ├── bronze_to_silver.py
+│       └── silver_to_gold.py
 ├── .gitignore                    
 └── README.md                     
 ```
@@ -171,4 +171,3 @@ python src/01_ingestion/currency_ingestion.py
 ### Step 4: Connect to Power BI
 1. Extract your Databricks Cluster connection details (Server Hostname, HTTP Path) and generate a Personal Access Token (PAT).
 2. Open Power BI -> Get Data -> Databricks -> Input details and load the 3 Gold tables (`gold_fact_sales`, `gold_dim_customers`, `gold_dim_products`).
-```
