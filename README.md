@@ -28,16 +28,16 @@ The pipeline is built upon a modern **Data Lakehouse paradigm**, which completel
 
 ### Core Architectural Components:
 
-*   ** Data Sources (Internal & External):** 
+*   **Data Sources (Internal & External):** 
     Integrates static internal enterprise data (140,000+ FMCG supply chain logs via `.csv`) with dynamic external macroeconomic data (daily USD/VND foreign exchange rates fetched via REST API).
 *   ** Extraction & Ingestion Layer (Python & Azure Blob Storage):** 
     Follows an **ELT (Extract, Load, Transform)** approach. Automated Python scripts handle API requests, manage timeout/HTTP errors, and serialize hierarchical JSON payloads. Data is ingested into an Azure Blob Storage emulator (Microsoft Azurite) with an **idempotent design**, ensuring that repeated pipeline executions safely overwrite/update partitioned paths without duplicating historical records.
-*   ** Distributed Compute Layer (Azure Databricks):** 
+*   **Distributed Compute Layer (Azure Databricks):** 
     Acts as the core processing engine. The Databricks cluster mounts the raw data lake and executes distributed transformations:
     *   **PySpark API** is utilized for programmatic schema enforcement, data type casting, and string sanitization.
     *   **Spark SQL** is leveraged for advanced dimensional modeling and complex table joins. 
     *   *All processed tables are persisted in **Delta Lake format**, enabling ACID transactions and unified batch/streaming capabilities.*
-*   ** Serving & Analytics Layer (Power BI):** 
+*   **Serving & Analytics Layer (Power BI):** 
     Connects directly to the Databricks Gold tables via an encrypted Personal Access Token (PAT). The dashboard utilizes the **Import Data Model** to cache the Star Schema locally, ensuring sub-second visual rendering and seamless self-service DAX calculations for end-users.
 
 ---
