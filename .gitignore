@@ -1,0 +1,16 @@
+# Exclude raw and processed heavy datasets
+*.csv
+*.json
+!src/**/*.json
+
+# Exclude local emulator storage directories
+AzuriteData/
+/data/
+
+# Exclude operating system metadata
+.DS_Store
+Thumbs.db
+
+# Exclude Power BI temporary autosaves
+*.pbit
+*.layout
